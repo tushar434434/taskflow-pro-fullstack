@@ -1,0 +1,13 @@
+﻿{
+  "name": "taskflow-pro-fullstack",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Full-stack TaskFlow Pro workspace with PostgreSQL, Redis, JWT Auth, and RBAC",
+  "scripts": {
+    "infra:up": "docker-compose up -d",
+    "infra:down": "docker-compose down",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build"
+  }
+}
