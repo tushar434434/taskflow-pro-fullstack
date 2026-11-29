@@ -1,0 +1,178 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    letter-spacing: -0.012em;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.35s var(--ease-smooth), color 0.35s var(--ease-smooth);
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  button, a, input, select, textarea, [draggable="true"] {
+    transition:
+      background-color 0.25s var(--ease-smooth),
+      border-color 0.25s var(--ease-smooth),
+      color 0.25s var(--ease-smooth),
+      transform 0.22s var(--ease-smooth),
+      box-shadow 0.28s var(--ease-smooth),
+      opacity 0.22s var(--ease-smooth);
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+}
+
+/* =========================================================
+   THEME 1: WARM CREAM & SADDLE BROWN (MONOCHROMATIC LUXURY)
+   ========================================================= */
+html.cream body {
+  background-color: #faf6f0;
+  color: #2c1a10;
+}
+
+html.cream .bg-slate-950 { background-color: #f6f0e6 !important; }
+html.cream .bg-slate-900 { background-color: #fffdf9 !important; }
+html.cream .bg-slate-900\/90 { background-color: rgba(255, 253, 249, 0.95) !important; }
+html.cream .bg-slate-900\/80 { background-color: rgba(255, 253, 249, 0.92) !important; }
+html.cream .bg-slate-900\/60 { background-color: rgba(252, 248, 241, 0.88) !important; }
+html.cream .bg-slate-900\/50 { background-color: rgba(247, 240, 230, 0.82) !important; }
+html.cream .bg-slate-900\/40 { background-color: rgba(255, 253, 249, 0.82) !important; }
+html.cream .bg-slate-900\/30 { background-color: rgba(242, 233, 220, 0.65) !important; }
+html.cream .bg-slate-800 { background-color: #efe5d6 !important; }
+html.cream .bg-slate-800\/80 { background-color: rgba(239, 229, 214, 0.88) !important; }
+html.cream .bg-slate-800\/60 { background-color: rgba(244, 236, 224, 0.94) !important; }
+html.cream .hover\:bg-slate-800:hover,
+html.cream .hover\:bg-slate-800\/70:hover,
+html.cream .hover\:bg-slate-800\/50:hover { background-color: #e7dac6 !important; }
+
+html.cream .border-slate-800,
+html.cream .border-slate-800\/80,
+html.cream .border-slate-800\/70 { border-color: #e2d5c3 !important; }
+html.cream .border-slate-700 { border-color: #cbb89d !important; }
+
+html.cream .text-slate-100 { color: #2b190e !important; }
+html.cream .text-slate-200 { color: #3e2618 !important; }
+html.cream .text-slate-300 { color: #5c3d28 !important; }
+html.cream .text-slate-400 { color: #7a5840 !important; }
+html.cream .text-slate-500 { color: #99775e !important; }
+
+/* Unified Saddle Brown Brand Accents */
+html.cream .bg-indigo-600 { background-color: #6b3e1f !important; color: #fffdf9 !important; }
+html.cream .hover\:bg-indigo-500:hover { background-color: #542f16 !important; }
+html.cream .bg-indigo-600\/20,
+html.cream .bg-indigo-600\/30 { background-color: rgba(107, 62, 31, 0.11) !important; }
+html.cream .text-indigo-300,
+html.cream .text-indigo-400 { color: #6b3e1f !important; }
+html.cream .border-indigo-500\/30,
+html.cream .border-indigo-500\/40,
+html.cream .border-indigo-500\/50,
+html.cream .focus\:border-indigo-500:focus { border-color: #8c5832 !important; }
+
+/* Soften Contrasting Status Colors into Warm Olive, Terracotta & Ochre */
+html.cream .text-emerald-400,
+html.cream .text-emerald-300 { color: #4d6b45 !important; }
+html.cream .bg-emerald-500\/10,
+html.cream .bg-emerald-600\/20 { background-color: rgba(77, 107, 69, 0.12) !important; }
+html.cream .border-emerald-500\/30,
+html.cream .border-emerald-500\/50 { border-color: rgba(77, 107, 69, 0.3) !important; }
+
+html.cream .text-rose-400,
+html.cream .text-rose-300 { color: #964233 !important; }
+html.cream .bg-rose-500 { background-color: #964233 !important; color: #fffdf9 !important; }
+html.cream .bg-rose-500\/10 { background-color: rgba(150, 66, 51, 0.1) !important; }
+
+html.cream .text-amber-400,
+html.cream .text-amber-300 { color: #9c5a25 !important; }
+html.cream .bg-amber-500\/15 { background-color: rgba(156, 90, 37, 0.12) !important; }
+
+/* =========================================================
+   THEME 2: DEEP ESPRESSO & WARM LATTE (LOW-CONTRAST LUXURY)
+   ========================================================= */
+html.espresso body {
+  background-color: #17100c;
+  color: #f4ebe0;
+}
+
+html.espresso .bg-slate-950 { background-color: #17100c !important; }
+html.espresso .bg-slate-900 { background-color: #221812 !important; }
+html.espresso .bg-slate-900\/90 { background-color: rgba(34, 24, 18, 0.95) !important; }
+html.espresso .bg-slate-900\/80 { background-color: rgba(34, 24, 18, 0.9) !important; }
+html.espresso .bg-slate-900\/60 { background-color: rgba(29, 20, 15, 0.88) !important; }
+html.espresso .bg-slate-900\/50 { background-color: rgba(38, 27, 20, 0.8) !important; }
+html.espresso .bg-slate-900\/40 { background-color: rgba(34, 24, 18, 0.78) !important; }
+html.espresso .bg-slate-900\/30 { background-color: rgba(42, 30, 22, 0.55) !important; }
+html.espresso .bg-slate-800 { background-color: #2f2118 !important; }
+html.espresso .bg-slate-800\/80 { background-color: rgba(47, 33, 24, 0.88) !important; }
+html.espresso .bg-slate-800\/60 { background-color: rgba(47, 33, 24, 0.78) !important; }
+html.espresso .hover\:bg-slate-800:hover,
+html.espresso .hover\:bg-slate-800\/70:hover,
+html.espresso .hover\:bg-slate-800\/50:hover { background-color: #3b2a1f !important; }
+
+html.espresso .border-slate-800,
+html.espresso .border-slate-800\/80,
+html.espresso .border-slate-800\/70 { border-color: #3c2a1f !important; }
+html.espresso .border-slate-700 { border-color: #543c2d !important; }
+
+html.espresso .text-slate-100 { color: #f6eee3 !important; }
+html.espresso .text-slate-200 { color: #e8d9c5 !important; }
+html.espresso .text-slate-300 { color: #cfb99f !important; }
+html.espresso .text-slate-400 { color: #a68d73 !important; }
+html.espresso .text-slate-500 { color: #826952 !important; }
+
+html.espresso .bg-indigo-600 { background-color: #bd8049 !important; color: #17100c !important; }
+html.espresso .hover\:bg-indigo-500:hover { background-color: #cf9159 !important; }
+html.espresso .bg-indigo-600\/20,
+html.espresso .bg-indigo-600\/30 { background-color: rgba(189, 128, 73, 0.16) !important; }
+html.espresso .text-indigo-300,
+html.espresso .text-indigo-400 { color: #dfa167 !important; }
+html.espresso .border-indigo-500\/30,
+html.espresso .border-indigo-500\/40,
+html.espresso .border-indigo-500\/50,
+html.espresso .focus\:border-indigo-500:focus { border-color: #bd8049 !important; }
+
+html.espresso .text-emerald-400,
+html.espresso .text-emerald-300 { color: #9db88f !important; }
+html.espresso .bg-emerald-500\/10,
+html.espresso .bg-emerald-600\/20 { background-color: rgba(157, 184, 143, 0.12) !important; }
+
+html.espresso .text-rose-400,
+html.espresso .text-rose-300 { color: #d98a7c !important; }
+html.espresso .bg-rose-500 { background-color: #c26d5d !important; color: #17100c !important; }
+
+html.espresso .text-amber-400,
+html.espresso .text-amber-300 { color: #dfa167 !important; }
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel {
+  animation: fadeSlideUp 0.35s var(--ease-smooth) forwards;
+}
