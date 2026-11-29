@@ -1,10 +1,12 @@
-import Redis from 'ioredis';
+﻿import Redis from 'ioredis';
 
 const redisUrl = process.env.REDIS_URL || 'redis://localhost:6379';
+const isTls = redisUrl.startsWith('rediss://');
 
 export const redis = new Redis(redisUrl, {
   maxRetriesPerRequest: 3,
   lazyConnect: true,
+  ...(isTls ? { tls: { rejectUnauthorized: false } } : {}),
 });
 
 redis.on('connect', () => {
@@ -15,9 +17,6 @@ redis.on('error', (err) => {
   console.warn('[Redis] Connection warning (falling back gracefully):', err.message);
 });
 
-/**
- * Cache-Aside Helper: Retrieve JSON from Redis
- */
 export async function getCache(key) {
   try {
     if (redis.status !== 'ready') return null;
@@ -28,21 +27,13 @@ export async function getCache(key) {
   }
 }
 
-/**
- * Cache-Aside Helper: Store JSON in Redis with TTL (seconds)
- */
 export async function setCache(key, data, ttlSeconds = 60) {
   try {
     if (redis.status !== 'ready') return;
     await redis.set(key, JSON.stringify(data), 'EX', ttlSeconds);
-  } catch {
-    // Fail open if Redis is temporarily unreachable
-  }
+  } catch {}
 }
 
-/**
- * Invalidate all cache keys matching a user's namespace
- */
 export async function invalidateUserCache(userId) {
   try {
     if (redis.status !== 'ready') return;
@@ -50,21 +41,14 @@ export async function invalidateUserCache(userId) {
     if (keys.length > 0) {
       await redis.del(...keys);
     }
-  } catch {
-    // Ignore cache eviction errors
-  }
+  } catch {}
 }
 
-/**
- * Blacklist a JWT jti until its natural expiration
- */
 export async function blacklistAccessToken(jti, ttlSeconds) {
   try {
     if (redis.status !== 'ready' || ttlSeconds <= 0) return;
     await redis.set(`blacklist:jwt:${jti}`, '1', 'EX', ttlSeconds);
-  } catch {
-    // Ignore if Redis is down
-  }
+  } catch {}
 }
 
 export async function isAccessTokenBlacklisted(jti) {
