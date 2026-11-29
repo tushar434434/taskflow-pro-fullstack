@@ -1,4 +1,4 @@
-# TaskFlow Pro — Full-Stack Task Manager (PostgreSQL + Redis + JWT + RBAC)
+﻿# TaskFlow Pro â€” Full-Stack Task Manager (PostgreSQL + Redis + JWT + RBAC)
 
 A complete, production-structured full-stack implementation of **TaskFlow Pro** aligned with the Software Requirements Specification (SRS).
 
@@ -19,42 +19,42 @@ A complete, production-structured full-stack implementation of **TaskFlow Pro** 
 
 ```text
 taskflow-pro-fullstack/
-├── docker-compose.yml                # PostgreSQL 16 & Redis 7 containers
-├── backend/
-│   ├── prisma/
-│   │   └── schema.prisma             # Relational DB schema (User, List, Task, Subtask, RefreshToken)
-│   ├── src/
-│   │   ├── config/
-│   │   │   ├── db.js                 # Prisma Client singleton
-│   │   │   └── redis.js              # Redis client + cache get/set/invalidate helpers
-│   │   ├── middleware/
-│   │   │   ├── authMiddleware.js     # JWT verification + Redis blacklist check + RBAC authorize()
-│   │   │   └── errorHandler.js       # Standardized JSON error responses
-│   │   ├── controllers/
-│   │   │   ├── authController.js     # Register, Login, Refresh, Logout (Redis revoke), Profile
-│   │   │   ├── taskController.js     # Cached Task CRUD, Subtasks, Recurrence, Trash/Restore
-│   │   │   ├── listController.js     # Cached Project Lists CRUD
-│   │   │   └── adminController.js    # ADMIN-only system metrics & user directory
-│   │   ├── routes/
-│   │   │   ├── authRoutes.js
-│   │   │   ├── taskRoutes.js
-│   │   │   ├── listRoutes.js
-│   │   │   └── adminRoutes.js
-│   │   ├── utils/
-│   │   │   └── jwtUtils.js           # Sign/verify access & refresh JWTs
-│   │   └── server.js                 # Express app bootstrap
-│   ├── .env.example
-│   └── package.json
-└── frontend/
-    ├── src/
-    │   ├── api/
-    │   │   └── apiClient.js          # Fetch wrapper with auto-refresh on 401 & Bearer injection
-    │   ├── context/
-    │   │   └── AuthContext.jsx       # Real JWT login/register/logout/profile state
-    │   ├── components/               # Sidebar, TaskListView, KanbanBoard, TaskModal, Pomodoro, AdminModal, etc.
-    │   └── App.jsx
-    ├── .env.example
-    └── package.json
+â”œâ”€â”€ docker-compose.yml                # PostgreSQL 16 & Redis 7 containers
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ prisma/
+â”‚   â”‚   â””â”€â”€ schema.prisma             # Relational DB schema (User, List, Task, Subtask, RefreshToken)
+â”‚   â”œâ”€â”€ src/
+â”‚   â”‚   â”œâ”€â”€ config/
+â”‚   â”‚   â”‚   â”œâ”€â”€ db.js                 # Prisma Client singleton
+â”‚   â”‚   â”‚   â””â”€â”€ redis.js              # Redis client + cache get/set/invalidate helpers
+â”‚   â”‚   â”œâ”€â”€ middleware/
+â”‚   â”‚   â”‚   â”œâ”€â”€ authMiddleware.js     # JWT verification + Redis blacklist check + RBAC authorize()
+â”‚   â”‚   â”‚   â””â”€â”€ errorHandler.js       # Standardized JSON error responses
+â”‚   â”‚   â”œâ”€â”€ controllers/
+â”‚   â”‚   â”‚   â”œâ”€â”€ authController.js     # Register, Login, Refresh, Logout (Redis revoke), Profile
+â”‚   â”‚   â”‚   â”œâ”€â”€ taskController.js     # Cached Task CRUD, Subtasks, Recurrence, Trash/Restore
+â”‚   â”‚   â”‚   â”œâ”€â”€ listController.js     # Cached Project Lists CRUD
+â”‚   â”‚   â”‚   â””â”€â”€ adminController.js    # ADMIN-only system metrics & user directory
+â”‚   â”‚   â”œâ”€â”€ routes/
+â”‚   â”‚   â”‚   â”œâ”€â”€ authRoutes.js
+â”‚   â”‚   â”‚   â”œâ”€â”€ taskRoutes.js
+â”‚   â”‚   â”‚   â”œâ”€â”€ listRoutes.js
+â”‚   â”‚   â”‚   â””â”€â”€ adminRoutes.js
+â”‚   â”‚   â”œâ”€â”€ utils/
+â”‚   â”‚   â”‚   â””â”€â”€ jwtUtils.js           # Sign/verify access & refresh JWTs
+â”‚   â”‚   â””â”€â”€ server.js                 # Express app bootstrap
+â”‚   â”œâ”€â”€ .env.example
+â”‚   â””â”€â”€ package.json
+â””â”€â”€ frontend/
+    â”œâ”€â”€ src/
+    â”‚   â”œâ”€â”€ api/
+    â”‚   â”‚   â””â”€â”€ apiClient.js          # Fetch wrapper with auto-refresh on 401 & Bearer injection
+    â”‚   â”œâ”€â”€ context/
+    â”‚   â”‚   â””â”€â”€ AuthContext.jsx       # Real JWT login/register/logout/profile state
+    â”‚   â”œâ”€â”€ components/               # Sidebar, TaskListView, KanbanBoard, TaskModal, Pomodoro, AdminModal, etc.
+    â”‚   â””â”€â”€ App.jsx
+    â”œâ”€â”€ .env.example
+    â””â”€â”€ package.json
 ```
 
 ---
@@ -85,3 +85,17 @@ npm install
 npm run dev
 ```
 Open `http://localhost:5173` in your browser.
+
+---
+
+## Screenshots
+
+### Authentication & Split-Screen Editorial UI
+![Sign In Screen](docs/screenshots/auth-screen.png)
+
+### Workspace â€” Warm Cream Theme
+![Workspace List View](docs/screenshots/workspace-cream.png)
+
+### Kanban Board â€” Espresso Dark Theme
+![Kanban Board View](docs/screenshots/kanban-espresso.png)
+
