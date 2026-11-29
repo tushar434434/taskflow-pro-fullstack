@@ -1,6 +1,15 @@
-﻿# TaskFlow Pro — Full-Stack Task Manager (PostgreSQL + Redis + JWT + RBAC)
+# TaskFlow Pro — Full-Stack Task Manager (PostgreSQL + Redis + JWT + RBAC)
 
 A full-stack, editorial-styled task management workspace built with **React 18**, **Node.js/Express**, **PostgreSQL 16 (Prisma ORM)**, and **Redis 7**, featuring JWT access/refresh token rotation, Role-Based Access Control (USER / ADMIN), Redis cache-aside acceleration, and dual Warm Cream & Espresso Dark themes.
+
+
+## Live Deployment
+
+- **Frontend (Vercel):** [https://taskflow-pro-fullstack.vercel.app](https://taskflow-pro-fullstack.vercel.app)
+- **Backend API (Render):** [https://taskflow-pro-api-5wsl.onrender.com](https://taskflow-pro-api-5wsl.onrender.com)
+- **API Health Check:** [https://taskflow-pro-api-5wsl.onrender.com/api/health](https://taskflow-pro-api-5wsl.onrender.com/api/health)
+
+> *Note: The backend runs on Render's free tier and may take ~30–50 seconds to wake up on the initial request after 15 minutes of inactivity.*
 
 ## Project Structure
 
